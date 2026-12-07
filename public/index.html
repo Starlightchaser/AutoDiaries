@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoDiaries · 自动手账</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/editor.css"><script src="/vendor/html2canvas.min.js" defer></script><script src="/journal.js" type="module"></script>
+</head>
+<body>
+<div id="sceneBackground" aria-hidden="true"></div><canvas id="rainCanvas" aria-hidden="true"></canvas>
+<a class="corner-logo" href="#journal" id="cornerLogo" aria-label="AutoDiaries 返回手账">a.</a>
+<main id="journalView">
+  <div class="drawer-shell">
+  <aside class="sticker-panel" id="stickerPanel">
+    <div class="panel-title"><span>素材抽屉</span></div>
+    <div class="category-tabs"><button class="active" data-category="全部">全部</button><button data-category="贴纸">贴纸</button><button data-category="照片">照片</button></div>
+    <div class="sticker-grid" id="stickerGrid"></div>
+    <div class="panel-bottom"><a href="#labels" id="labelNav"><span>&gt;</span> 管理我的素材</a><button id="quickImport"><span>+</span> 快速新增素材</button></div>
+  </aside>
+  <button id="drawerBtn" class="drawer-handle" aria-label="收起素材抽屉" aria-expanded="true" aria-controls="stickerPanel"><span>◀</span></button>
+  </div>
+  <section class="workspace">
+    <div class="journal-toolbar"><div class="week-navigation"><button id="prevWeek" aria-label="上一周">←</button><span id="weekTitle"></span><button id="nextWeek" aria-label="下一周">→</button><span class="week-chip" id="weekChip"></span><button id="todayBtn" class="outline-btn">本周</button></div><div class="paper-options"><button id="searchBtn" class="outline-btn">检索</button><button id="backgroundBtn" class="outline-btn">背景</button><label>版式 <select id="layoutSelect"><option value="weekly">周计划 + 格纹</option><option value="free">月历 + 格纹</option></select></label><span class="divider"></span><div id="paperColors" class="paper-colors"><button data-color="#fafafa" style="--swatch:#fafafa" aria-label="白纸色"></button><button data-color="#e6e6e6" style="--swatch:#e6e6e6" aria-label="浅灰纸色"></button><button data-color="#f6f2e8" style="--swatch:#f6f2e8" aria-label="奶油纸色"></button><button data-color="#e9eef1" style="--swatch:#e9eef1" aria-label="雾蓝纸色"></button></div><span class="divider"></span><button id="saveBtn" class="save-btn">保存 <span>⌃ S</span></button><button id="editBtn" class="edit-btn" aria-pressed="false">✎ <span>编辑模式</span><i></i></button><button class="quiet" id="helpBtn" title="使用指南">?</button></div></div>
+    <div class="desk" id="desk"><div class="scaled-wrap" id="scaledWrap"><div class="book-space" id="bookSpace"><div class="under-sheet"></div><div class="book" id="book"><div id="bookmarkLayer" class="bookmark-layer"></div><div class="paper left-paper"><div class="page-running">AUTODIARIES <span id="runningWeek"></span></div><div id="weeklyGrid" class="weekly-grid"></div><div class="paper-folio">01 <span>the days we keep</span></div></div><div class="paper right-paper"><div class="page-running">NOTES & LITTLE MEMORIES <span>✦</span></div><div class="notes-grid"></div><div class="paper-folio"><span>make room for the little things</span> 02</div></div><div class="binding"></div><div id="itemsLayer" class="items-layer"></div></div><nav class="month-rail" id="monthRail" aria-label="按月定位"></nav></div></div></div>
+    <div class="journal-footer"><div class="editing-hint" id="editingHint"><span>○</span> 阅读模式 · 开启右上角编辑模式，记录这一周</div><div class="page-navigation"><button id="prevPage" aria-label="上一页">‹</button><span id="pageIndicator">第 1 / 1 页</span><button id="nextPage" aria-label="下一页">›</button><button id="addPage" title="新增一页">＋</button></div><span id="saveStatus">尚未保存的空白周</span></div>
+    <div class="component-dock"><button id="addText">T <span>文字</span></button><button id="addImage">▧ <span>图片</span></button><button id="addTracker">▦ <span>习惯打卡</span></button><button id="addNote">▤ <span>日历便利贴</span></button><button id="addShape">◇ <span>形状</span></button><button id="addTab">⚑ <span>边缘纸签</span></button><span class="snapshot-actions"><button id="snapshotBtn">保存图片</button><button id="analysisBtn">快速分析</button></span></div>
+  </section>
+</main>
+<main id="labelsView" hidden><a href="#journal" id="journalNav" class="back-link">← 返回手账</a><div class="library-heading"><h1>Label 素材库</h1><p>素材集中存放，手账只记录引用。</p><button class="primary" id="importAsset">＋ 添加我的素材</button></div><div class="library-tools"><input id="assetSearch" placeholder="搜索素材名称…" aria-label="搜索素材"><span id="assetCount"></span><button id="assetTrash">已删除素材</button><button id="formatGuide">素材格式与 AI 抠图指南 ↗</button></div><div class="library-grid" id="libraryGrid"></div></main>
+<div id="insertMenu" class="floating-menu insert-menu" role="toolbar" aria-label="插入元素" hidden><button data-insert="text">＋文字</button><button data-insert="image">＋图片</button><button data-insert="tracker">＋打卡底图</button><button data-insert="note">＋便利贴</button><button data-insert="shape">＋形状</button><button data-insert="tab">＋纸签</button></div>
+<div id="shapeMenu" class="floating-menu shape-menu" aria-label="基础形状" hidden></div>
+<div id="formatToolbar" class="format-toolbar floating-menu" role="toolbar" aria-label="组件编辑工具条" hidden>
+  <button data-format-menu="font" title="字体" aria-label="字体">Aa⌄</button><button data-format-menu="size" title="字号" aria-label="字号">☰⌄</button><button data-format-menu="lineHeight" title="行距" aria-label="行距">↕⌄</button><span class="format-divider"></span>
+  <button data-mark="bold" title="加粗" aria-label="加粗"><b>B</b></button><button data-mark="strike" title="删除线" aria-label="删除线"><s>S</s></button><button data-mark="italic" title="斜体" aria-label="斜体"><i>I</i></button><button data-mark="underline" title="下划线" aria-label="下划线"><u>U</u></button>
+  <label class="format-color" title="文字 / 形状颜色">A<input id="formatColor" type="color" value="#333333" aria-label="颜色"></label><span class="format-divider"></span>
+  <button id="formatFront" title="置顶" aria-label="置顶">▱</button><button data-format-menu="opacity" title="透明度" aria-label="透明度">◐</button><button id="formatCopy" title="复制" aria-label="复制">⧉</button><button id="formatDeleteRow" title="删除该行" aria-label="删除该行" hidden>删除该行</button><button data-format-menu="component" title="组件选项" aria-label="组件选项">⋯</button>
+</div>
+<div id="formatPopover" class="floating-menu format-popover" hidden></div>
+<div id="backgroundMenu" class="floating-menu background-menu" aria-label="工作区背景" hidden><button data-scene="dark">黑灰</button><button data-scene="rain">雨窗</button><button data-scene="sunny">晴天</button><hr><button id="changeBackground">＋ 更换当前背景图</button></div>
+<div id="searchMenu" class="floating-menu search-menu" hidden><input id="journalSearch" type="search" placeholder="检索所有周的文字…" aria-label="检索手账文字"><div id="searchResults" aria-live="polite"></div></div><div id="assetMenu" class="floating-menu asset-menu" hidden></div><dialog id="modal"><div id="modalBody"></div></dialog>
+<input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="backgroundInput" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="toast" id="toast" role="status"></div>
+<footer class="app-footer">AUTODIARIES <span>LOCAL JOURNAL</span></footer>
+</body></html>
