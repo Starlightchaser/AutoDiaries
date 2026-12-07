@@ -1,0 +1,17 @@
+# Personal journal content must never be committed.
+data/
+.preview-data/
+.local/
+test-results/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+python-path.txt
+.env
+.env.*
+!.env.example
+.venv/
+Thumbs.db
+.DS_Store
+*.lnk
